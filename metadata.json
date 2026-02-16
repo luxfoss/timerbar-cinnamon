@@ -2,5 +2,5 @@
     "uuid": "timebar@luciano2777",
     "name": "Timebar desklet",
     "description": "My first custom desklet",
-    "prevent-resizing": false
+    "prevent-resizing": true
 }

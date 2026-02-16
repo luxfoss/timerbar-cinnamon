@@ -1,0 +1,29 @@
+.my-container {
+    border-radius: 10px;
+    /* Ensure there is no 'overflow' */
+    margin: 0px;
+    padding: 10px;
+}
+
+.my-progress-bar {
+    background-color: #ff0000; /* Dark background */
+    height: 10px;
+}
+
+.my-progress-bar .progress {
+    background-color: #30d10f; /* Blue fill */
+}
+
+.title {
+    font-size: 1.1em;
+    font-weight: bold;
+    padding-bottom: 4px;
+    text-align: center;
+}
+
+.percentage {
+    font-size: 0.9em;
+    margin-bottom: 8px;
+    text-align: center;
+}
+

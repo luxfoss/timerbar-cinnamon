@@ -1,0 +1,29 @@
+
+{
+    "bgColor": {
+        "type": "colorchooser",
+        "default": "rgba(255, 0, 0, 0.34)",
+        "description": "Bar Background Color",
+        "section": "section2"
+    },
+    "titleText": {
+        "type": "entry",
+        "default": "Progress of the year",
+        "description": "Label Text",
+        "section": "section1"
+    },
+    "fillColor": {
+        "type": "colorchooser",
+        "default": "rgb(51, 153, 255)",
+        "description": "Progress Fill Color",
+        "section": "section2"
+    },
+    "fontsize": {
+                "type": "scale",
+        "default": 35,
+        "min": 12,
+        "max": 100,
+        "step": 1,
+        "description": "Font size for the desklet"
+    }
+}

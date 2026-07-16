@@ -3,6 +3,7 @@ const St = imports.gi.St;
 const Settings = imports.ui.settings;
 const Clutter = imports.gi.Clutter;
 const Cairo = imports.gi.cairo;
+const Mainloop = imports.mainloop;
 
 function MyDesklet(metadata, desklet_id) {
     this._init(metadata, desklet_id);
@@ -60,6 +61,22 @@ MyDesklet.prototype = {
         
         this.setContent(this.container);
         this._onSettingsChanged();
+        this._updateLoop();
+    },
+    //loop that updates the bar 
+    _updateLoop:function(){
+        this._onSettingsChanged
+        if (this._updateId){
+            Mainloop.source_remove(this._updateId);
+        }
+        this._updateId = Mainloop.timeout_add_seconds(86400, () => this._updateLoop());
+    },
+    //this prevents memory leaks
+    on_desklet_removed: function() {
+        if (this._updateId) {
+            Mainloop.source_remove(this._updateId);
+            this._updateId = null;
+        }
     },
 
     // 3. The Function to calculate Year Progress (JavaScript version)

@@ -18,12 +18,12 @@
         "description": "Progress Fill Color",
         "section": "section2"
     },
-    "fontsize": {
-                "type": "scale",
-        "default": 35,
-        "min": 12,
-        "max": 100,
-        "step": 1,
-        "description": "Font size for the desklet"
+    "deskletScale": {
+        "type": "scale",
+        "default": 1.0,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.1,
+        "description": "Desklet size"
     }
 }

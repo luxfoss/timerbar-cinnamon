@@ -19,24 +19,31 @@ MyDesklet.prototype = {
         this.settings.bindProperty(Settings.BindingDirection.IN, "titleText", "titleText", this._onSettingsChanged, null);
         this.settings.bindProperty(Settings.BindingDirection.IN, "bgColor", "bgColor", this._onSettingsChanged, null);
         this.settings.bindProperty(Settings.BindingDirection.IN, "fillColor", "fillColor", this._onSettingsChanged, null);
+        this.settings.bindProperty(Settings.BindingDirection.IN, "deskletScale", "deskletScale", this._onSettingsChanged, null);
         
+        let scale = this.deskletScale || 1.0;
+
         this.container = new St.BoxLayout({
-            vertical: true, 
+            vertical: true,
             style_class: "my-container",
-            width: 200,   
-            height: 120 // Increased height slightly to fit the new label
+            width: Math.max(160, Math.round(200 * scale)),
+            height: Math.max(90, Math.round(120 * scale))
         });
 
         // 1. Create the Main Title
-        this.title = new St.Label({ style_class: "title" });
+        this.title = new St.Label({
+            style_class: "title"
+        });
 
         // 2. Create the Progress Percentage Label
-        this.percentageLabel = new St.Label({ 
-            style_class: "percentage",
-            
+        this.percentageLabel = new St.Label({
+            style_class: "percentage"
         });
         
-        this.progressBar = new St.DrawingArea({ width: 180, height: 15 });
+        this.progressBar = new St.DrawingArea({
+            width: Math.max(120, Math.round(180 * scale)),
+            height: Math.max(12, Math.round(15 * scale))
+        });
 
         this.progressBar.connect('repaint', (area) => {
             let cr = area.get_context();
@@ -94,6 +101,21 @@ MyDesklet.prototype = {
     },
 
     _onSettingsChanged: function() {
+        let scale = this.deskletScale || 1.0;
+
+        this.container.set_size(
+            Math.max(160, Math.round(200 * scale)),
+            Math.max(90, Math.round(120 * scale))
+        );
+
+        this.progressBar.set_size(
+            Math.max(120, Math.round(180 * scale)),
+            Math.max(12, Math.round(15 * scale))
+        );
+
+        let fontSize = Math.max(10, Math.round(14 * scale));
+        this.title.set_style('font-size: ' + fontSize + 'px;');
+        this.percentageLabel.set_style('font-size: ' + Math.max(10, Math.round(fontSize * 0.8)) + 'px;');
         this.title.set_text(this.titleText || "Year Progress");
 
         // 4. Update the progress value and the label text
